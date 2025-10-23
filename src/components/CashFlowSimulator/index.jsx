@@ -5,47 +5,20 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import InputsTab from './InputsTab';
 import CurrentTab from './CurrentTab';
 import ProjectionTab from './ProjectionTab';
+import { componentStyles, colors } from '../../config/theme';
 
-export default function CashFlowSimulator({
-  initialSubscriptions,
-  setInitialSubscriptions,
-  salesPerSubscription,
-  setSalesPerSubscription,
-  growthRate,
-  setGrowthRate,
-  churnRate,
-  setChurnRate,
-  customerLifetime,
-  setCustomerLifetime,
-  operatingCosts,
-  setOperatingCosts,
-  acquisitionCost,
-  setAcquisitionCost,
-  subscriptionRevenue,
-  salesRevenue,
-  totalRevenue,
-  acquisitionCosts,
-  totalCosts,
-  profit,
-  profitMargin,
-  roi,
-  projectionData,
-  totalSumRevenue,
-  totalSumCosts,
-  totalSumProfit,
-  finalSubs,
-}) {
+export default function CashFlowSimulator() {
   return (
     <Card
       className="w-full p-4 shadow-lg rounded-2xl"
-      style={{ backgroundColor: "#FAFAF7", borderColor: "#BFBFBA" }}
+      style={componentStyles.card}
     >
       <CardContent>
         <motion.h1
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           className="text-2xl font-bold mb-4"
-          style={{ color: "#191919" }}
+          style={componentStyles.heading}
         >
           Cash Flow Simulator
         </motion.h1>
@@ -53,60 +26,29 @@ export default function CashFlowSimulator({
         <Tabs defaultValue="inputs" className="w-full">
           <TabsList
             className="grid w-full grid-cols-3 mb-4"
-            style={{ backgroundColor: "#E5E4DF" }}
+            style={componentStyles.tabBackground}
           >
-            <TabsTrigger value="inputs" style={{ color: "#191919" }}>
+            <TabsTrigger value="inputs" style={componentStyles.heading}>
               Inputs
             </TabsTrigger>
-            <TabsTrigger value="current" style={{ color: "#191919" }}>
+            <TabsTrigger value="current" style={componentStyles.heading}>
               Current State
             </TabsTrigger>
-            <TabsTrigger value="projection" style={{ color: "#191919" }}>
+            <TabsTrigger value="projection" style={componentStyles.heading}>
               12-Month Projection
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="inputs">
-            <InputsTab
-              initialSubscriptions={initialSubscriptions}
-              setInitialSubscriptions={setInitialSubscriptions}
-              salesPerSubscription={salesPerSubscription}
-              setSalesPerSubscription={setSalesPerSubscription}
-              growthRate={growthRate}
-              setGrowthRate={setGrowthRate}
-              churnRate={churnRate}
-              setChurnRate={setChurnRate}
-              customerLifetime={customerLifetime}
-              setCustomerLifetime={setCustomerLifetime}
-              operatingCosts={operatingCosts}
-              setOperatingCosts={setOperatingCosts}
-              acquisitionCost={acquisitionCost}
-              setAcquisitionCost={setAcquisitionCost}
-            />
+            <InputsTab />
           </TabsContent>
 
           <TabsContent value="current">
-            <CurrentTab
-              subscriptionRevenue={subscriptionRevenue}
-              salesRevenue={salesRevenue}
-              totalRevenue={totalRevenue}
-              operatingCosts={operatingCosts}
-              acquisitionCosts={acquisitionCosts}
-              totalCosts={totalCosts}
-              profit={profit}
-              profitMargin={profitMargin}
-              roi={roi}
-            />
+            <CurrentTab />
           </TabsContent>
 
           <TabsContent value="projection">
-            <ProjectionTab
-              projectionData={projectionData}
-              totalSumRevenue={totalSumRevenue}
-              totalSumCosts={totalSumCosts}
-              totalSumProfit={totalSumProfit}
-              finalSubs={finalSubs}
-            />
+            <ProjectionTab />
           </TabsContent>
         </Tabs>
       </CardContent>

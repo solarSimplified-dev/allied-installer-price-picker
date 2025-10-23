@@ -1,53 +1,56 @@
 import React from 'react';
+import { useAppContext } from '../../context/AppContext';
+import { componentStyles, colors } from '../../config/theme';
 
-export default function ProjectionTab({
-  projectionData,
-  totalSumRevenue,
-  totalSumCosts,
-  totalSumProfit,
-  finalSubs,
-}) {
+export default function ProjectionTab() {
+  const {
+    projectionData,
+    totalSumRevenue,
+    totalSumCosts,
+    totalSumProfit,
+    finalSubs,
+  } = useAppContext();
   return (
     <div className="space-y-4">
       <div className="overflow-x-auto">
         <table
           className="min-w-full divide-y"
-          style={{ borderColor: "#BFBFBA" }}
+          style={{ borderColor: colors.border }}
         >
-          <thead style={{ backgroundColor: "#E5E4DF" }}>
+          <thead style={componentStyles.tabBackground}>
             <tr>
               <th
                 scope="col"
                 className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wider"
-                style={{ color: "#666663" }}
+                style={componentStyles.mutedText}
               >
                 Month
               </th>
               <th
                 scope="col"
                 className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wider"
-                style={{ color: "#666663" }}
+                style={componentStyles.mutedText}
               >
                 Subscribers
               </th>
               <th
                 scope="col"
                 className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wider"
-                style={{ color: "#666663" }}
+                style={componentStyles.mutedText}
               >
                 Revenue
               </th>
               <th
                 scope="col"
                 className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wider"
-                style={{ color: "#666663" }}
+                style={componentStyles.mutedText}
               >
                 Costs
               </th>
               <th
                 scope="col"
                 className="px-3 py-2 text-left text-xs font-medium uppercase tracking-wider"
-                style={{ color: "#666663" }}
+                style={componentStyles.mutedText}
               >
                 Profit
               </th>
@@ -55,38 +58,38 @@ export default function ProjectionTab({
           </thead>
           <tbody
             className="divide-y"
-            style={{ backgroundColor: "#FAFAF7", borderColor: "#BFBFBA" }}
+            style={{ backgroundColor: colors.background, borderColor: colors.border }}
           >
             {projectionData.map((month) => {
               return (
                 <tr key={month.month}>
                   <td
                     className="px-3 py-2 whitespace-nowrap text-sm font-medium"
-                    style={{ color: "#191919" }}
+                    style={componentStyles.heading}
                   >
                     {month.month}
                   </td>
                   <td
                     className="px-3 py-2 whitespace-nowrap text-sm"
-                    style={{ color: "#666663" }}
+                    style={componentStyles.mutedText}
                   >
                     {month.subscriptions.toLocaleString()}
                   </td>
                   <td
                     className="px-3 py-2 whitespace-nowrap text-sm"
-                    style={{ color: "#666663" }}
+                    style={componentStyles.mutedText}
                   >
                     ${month.totalRevenue.toLocaleString()}
                   </td>
                   <td
                     className="px-3 py-2 whitespace-nowrap text-sm"
-                    style={{ color: "#666663" }}
+                    style={componentStyles.mutedText}
                   >
                     ${month.totalCosts.toLocaleString()}
                   </td>
                   <td
                     className="px-3 py-2 whitespace-nowrap text-sm font-medium"
-                    style={{ color: month.profit >= 0 ? "#228B22" : "#BF4043" }}
+                    style={{ color: month.profit >= 0 ? colors.success : "#BF4043" }}
                   >
                     ${month.profit.toLocaleString()}
                   </td>
@@ -103,25 +106,25 @@ export default function ProjectionTab({
               </td>
               <td
                 className="px-3 py-2 whitespace-nowrap text-sm"
-                style={{ color: "#666663" }}
+                style={componentStyles.mutedText}
               >
                 {finalSubs.toLocaleString()}
               </td>
               <td
                 className="px-3 py-2 whitespace-nowrap text-sm"
-                style={{ color: "#666663" }}
+                style={componentStyles.mutedText}
               >
                 ${totalSumRevenue.toLocaleString()}
               </td>
               <td
                 className="px-3 py-2 whitespace-nowrap text-sm"
-                style={{ color: "#666663" }}
+                style={componentStyles.mutedText}
               >
                 ${totalSumCosts.toLocaleString()}
               </td>
               <td
                 className="px-3 py-2 whitespace-nowrap text-sm font-medium"
-                style={{ color: totalSumProfit >= 0 ? "#228B22" : "#BF4043" }}
+                style={{ color: totalSumProfit >= 0 ? colors.success : "#BF4043" }}
               >
                 ${totalSumProfit.toLocaleString()}
               </td>
